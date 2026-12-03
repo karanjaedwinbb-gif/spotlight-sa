@@ -1423,6 +1423,19 @@ html.dark .footer-grid {
   gap: 1rem;
 }
 
+.footer-disclaimer {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #242927;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #B5BAB6;
+}
+
+html.dark .footer-disclaimer {
+  border-top-color: #1B201D;
+}
+
 /* ==========================================================================
    BLOG LISTING & ARTICLE READING LAYOUT
    ========================================================================== */

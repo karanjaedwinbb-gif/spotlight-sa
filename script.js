@@ -537,7 +537,7 @@ function renderQuizResults(evalData) {
 }
 
 /* ==========================================================================
-   5. CONTACT FORM VALIDATION & ENQUIRY MESSAGE PREPARATION
+   5. CONTACT FORM DEMONSTRATION MODE (NO COLLECTION / NO TRANSMISSION)
    ========================================================================== */
 
 function initContactForm() {
@@ -546,15 +546,7 @@ function initContactForm() {
 
   if (!form) return;
 
-  let preparedMessageText = '';
-  let copyFeedbackTimer = null;
-
-  function clearPreparedMessage() {
-    preparedMessageText = '';
-    if (copyFeedbackTimer) {
-      clearTimeout(copyFeedbackTimer);
-      copyFeedbackTimer = null;
-    }
+  function clearPrototypeNotice() {
     if (notifBox) {
       notifBox.innerHTML = '';
       notifBox.className = 'submission-notification';
@@ -562,14 +554,25 @@ function initContactForm() {
     }
   }
 
+  function showPrototypeNotice() {
+    if (!notifBox) return;
+    notifBox.className = 'submission-notification demo-prepared';
+    notifBox.style.display = 'block';
+    notifBox.innerHTML = `
+      <h3>Demonstration Form</h3>
+      <p>This is an educational prototype. No information has been collected or submitted.</p>
+    `;
+    scrollElementIntoView(notifBox);
+  }
+
   function resetAllTransientState() {
     form.reset();
     form.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(el => el.classList.remove('error'));
     form.querySelectorAll('.field-error').forEach(el => el.classList.remove('active'));
-    clearPreparedMessage();
+    clearPrototypeNotice();
   }
 
-  // Ensure entered details and prepared messages are not retained across refreshes or page exits
+  // Ensure entered details are never retained across refreshes or page exits
   resetAllTransientState();
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
@@ -618,122 +621,19 @@ function initContactForm() {
       isValid = false;
     }
 
+    showPrototypeNotice();
+
     if (!isValid) {
-      clearPreparedMessage();
       return;
     }
 
-    const formData = {
-      name: nameInput.value.trim(),
-      email: emailInput.value.trim(),
-      business: businessInput.value.trim(),
-      service: serviceInput.value,
-      message: messageInput.value.trim()
-    };
-
-    preparedMessageText = [
-      'Spotlight SA Consultation Enquiry',
-      `Name: ${formData.name}`,
-      `Salon / Business: ${formData.business}`,
-      `Email: ${formData.email}`,
-      `Service Interested In: ${formData.service}`,
-      '',
-      'Goals / Challenges:',
-      formData.message
-    ].join('\n');
-
-    // Track preparation event without transmitting PII (no name, email, salon name, or message body)
-    // Do NOT fire a submission event as this demonstration form does not deliver or store submissions.
+    // Preserve custom event without transmitting any PII or form field responses
     trackEvent('contact_enquiry_draft_ready', {
-      service: formData.service
+      form_mode: 'demonstration'
     });
-
-    if (notifBox) {
-      notifBox.className = 'submission-notification demo-prepared';
-      notifBox.style.display = 'block';
-      notifBox.innerHTML = `
-        <h3>Demonstration Form — Enquiry Not Sent</h3>
-        <p>
-          This is a demonstration form created for the Spotlight SA website project. Your enquiry has not been sent or stored. You can review and copy your message below.
-        </p>
-        <div class="prepared-preview-label">Prepared Enquiry Message</div>
-        <pre class="prepared-message-preview" id="preparedMessagePreview"></pre>
-        <div class="prepared-message-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="copyEnquiryBtn" data-track-cta="Copy Enquiry Message" data-track-location="Contact Confirmation">
-            Copy Enquiry Message
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" id="clearPreparedBtn">
-            Clear Prepared Message
-          </button>
-        </div>
-        <span class="copy-feedback-status" id="copyFeedbackStatus" aria-live="polite"></span>
-      `;
-
-      const previewEl = document.getElementById('preparedMessagePreview');
-      if (previewEl) {
-        previewEl.textContent = preparedMessageText;
-      }
-
-      const copyBtn = document.getElementById('copyEnquiryBtn');
-      const statusEl = document.getElementById('copyFeedbackStatus');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          if (!preparedMessageText) return;
-          copyTextToClipboard(preparedMessageText).then((copied) => {
-            if (copied) {
-              copyBtn.textContent = 'Copied Enquiry Message';
-              if (statusEl) {
-                statusEl.textContent = 'Enquiry message copied to your clipboard.';
-              }
-              if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
-              copyFeedbackTimer = setTimeout(() => {
-                copyBtn.textContent = 'Copy Enquiry Message';
-                if (statusEl) statusEl.textContent = '';
-              }, 2500);
-            } else if (statusEl) {
-              statusEl.textContent = 'Unable to access clipboard automatically. Please select and copy the preview text above.';
-            }
-          });
-        });
-      }
-
-      const clearBtn = document.getElementById('clearPreparedBtn');
-      if (clearBtn) {
-        clearBtn.addEventListener('click', () => {
-          clearPreparedMessage();
-        });
-      }
-
-      scrollElementIntoView(notifBox);
-    }
 
     form.reset();
   });
-
-  function copyTextToClipboard(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopyText(text));
-    }
-    return Promise.resolve(fallbackCopyText(text));
-  }
-
-  function fallbackCopyText(text) {
-    try {
-      const tempArea = document.createElement('textarea');
-      tempArea.value = text;
-      tempArea.setAttribute('readonly', '');
-      tempArea.style.position = 'fixed';
-      tempArea.style.opacity = '0';
-      tempArea.style.pointerEvents = 'none';
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      const successful = document.execCommand('copy');
-      document.body.removeChild(tempArea);
-      return successful;
-    } catch (e) {
-      return false;
-    }
-  }
 
   function showError(inputEl, errorId, message) {
     inputEl.classList.add('error');
