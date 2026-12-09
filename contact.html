@@ -50,6 +50,14 @@
     "url": "https://karanjaedwinbb-gif.github.io/spotlight-sa/contact.html"
   }
   </script>
+
+  <!-- UXtweak Website Usability Testing Snippet (Single-Load Guarded) -->
+  <script type="text/javascript">
+  if (!window.__uxtSnippetLoaded) {
+    window.__uxtSnippetLoaded = true;
+    (function(u,x,t,w,e,a,k,s){a=function(v){try{u.setItem(t+e,v)}catch(e){}v=JSON.parse(v);for(k=0;k<v.length;k++){s=x.createElement("script");s.text="(function(u,x,t,w,e,a,k){a=u[e]=function(){a.q.push(arguments)};a.q=[];a.t=+new Date;a.c=w;k=x.createElement('script');k.async=1;k.src=t;x.getElementsByTagName('head')[0].appendChild(k)})(window,document,'"+v[k].u+"',"+JSON.stringify(v[k].c)+",'"+v[k].g+"')";x.getElementsByTagName("head")[0].appendChild(s)}};try{k=u.getItem(t+e)}catch(e){}if(k){return a(k)}k=new XMLHttpRequest;k.onreadystatechange=function(){if(k.readyState==4&&k.status==200)a(k.responseText)};k.open("POST",w+e);k.send(x.URL)})(sessionStorage,document,"uxt:","https://api.uxtweak.com/snippet/","1c03e6c5-13e0-47e0-9948-f85a131fe6ae");
+  }
+  </script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -163,7 +171,7 @@
               <label for="contactName" class="form-label">
                 Your Full Name <span class="required" aria-hidden="true">*</span>
               </label>
-              <input type="text" id="contactName" name="name" class="form-input" placeholder="e.g. Sarah Jenkins" required autocomplete="off">
+              <input type="text" id="contactName" name="name" class="form-input" placeholder="e.g. Sarah Jenkins" required autocomplete="off" data-uxtr="mask">
               <div class="field-error" id="errName">Please enter your name.</div>
             </div>
 
@@ -171,7 +179,7 @@
               <label for="contactEmail" class="form-label">
                 Email Address <span class="required" aria-hidden="true">*</span>
               </label>
-              <input type="email" id="contactEmail" name="email" class="form-input" placeholder="e.g. sarah@glowbeautystudio.com.au" required autocomplete="off">
+              <input type="email" id="contactEmail" name="email" class="form-input" placeholder="e.g. sarah@glowbeautystudio.com.au" required autocomplete="off" data-uxtr="mask">
               <div class="field-error" id="errEmail">Please provide a valid email address.</div>
             </div>
 
@@ -179,7 +187,7 @@
               <label for="contactBusiness" class="form-label">
                 Salon or Business Name <span class="required" aria-hidden="true">*</span>
               </label>
-              <input type="text" id="contactBusiness" name="business" class="form-input" placeholder="e.g. Aura Lash &amp; Brow Studio Adelaide" required>
+              <input type="text" id="contactBusiness" name="business" class="form-input" placeholder="e.g. Aura Lash &amp; Brow Studio Adelaide" required data-uxtr="mask">
               <div class="field-error" id="errBusiness">Please enter your salon or business name.</div>
             </div>
 
@@ -202,7 +210,7 @@
               <label for="contactMessage" class="form-label">
                 How Can We Support Your Salon? <span class="required" aria-hidden="true">*</span>
               </label>
-              <textarea id="contactMessage" name="message" class="form-textarea" rows="4" placeholder="Briefly describe your current booking challenges, Adelaide suburb location, or marketing goals..." required></textarea>
+              <textarea id="contactMessage" name="message" class="form-textarea" rows="4" placeholder="Briefly describe your current booking challenges, Adelaide suburb location, or marketing goals..." required data-uxtr="mask"></textarea>
               <div class="field-error" id="errMessage">Please enter a brief message (minimum 10 characters).</div>
             </div>
 
