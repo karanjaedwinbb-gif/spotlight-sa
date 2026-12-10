@@ -1423,7 +1423,7 @@ html.dark .copy-feedback-status {
   margin-top: auto;
   background-color: #111413;
   color: #E2DFD9;
-  padding: 3.5rem 0 2rem;
+  padding: 3.5rem 0 5rem;
   border-top: 1px solid #242927;
   transition: var(--theme-transition);
 }
@@ -2471,9 +2471,14 @@ body.editorial-headings .section-title {
   }
 }
 
+/* Zapier AI Chatbot Embed Safeguards (Graceful Degradation & Print) */
+zapier-interfaces-chatbot-embed:not(:defined) {
+  display: none;
+}
+
 /* Print Styles */
 @media print {
-  .skip-link, .site-header, .site-footer, .results-actions, .quiz-container, .theme-toggle-btn {
+  .skip-link, .site-header, .site-footer, .results-actions, .quiz-container, .theme-toggle-btn, zapier-interfaces-chatbot-embed {
     display: none !important;
   }
   body {
